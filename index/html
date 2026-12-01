@@ -1,0 +1,447 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Learning Tracker</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fb;
+        color: #252b3a;
+        margin: 0;
+        padding: 30px 15px;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .subtitle {
+        text-align: center;
+        color: #777;
+        margin-bottom: 30px;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 2px 8px #00000008;
+    }
+
+    .number {
+        font-size: 30px;
+        font-weight: bold;
+        color: #536dfe;
+    }
+
+    .label {
+        font-size: 13px;
+        color: #777;
+        margin-top: 5px;
+    }
+
+    .section {
+        background: white;
+        padding: 22px;
+        border-radius: 12px;
+        margin-bottom: 18px;
+    }
+
+    h2 {
+        font-size: 19px;
+        margin-top: 0;
+    }
+
+    .task {
+        display: block;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .task input {
+        margin-right: 10px;
+        transform: scale(1.2);
+    }
+
+    button {
+        border: none;
+        background: #536dfe;
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 15px;
+        margin-top: 15px;
+    }
+
+    button:disabled {
+        background: #aaa;
+        cursor: not-allowed;
+    }
+
+    .calendar-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .calendar-header button {
+        margin: 0;
+        padding: 7px 12px;
+    }
+
+    .calendar {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 7px;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .day {
+        padding: 10px 0;
+        border-radius: 7px;
+        font-size: 13px;
+    }
+
+    .weekday {
+        color: #888;
+        font-weight: bold;
+    }
+
+    .checked {
+        background: #d8f5e3;
+        color: #18834a;
+        font-weight: bold;
+    }
+
+    .today {
+        outline: 2px solid #536dfe;
+    }
+
+    .message {
+        color: #18834a;
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 500px) {
+        .stats {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>📚 English Learning Tracker</h1>
+    <p class="subtitle">Small steps every day lead to big progress.</p>
+
+    <div class="stats">
+        <div class="card">
+            <div class="number" id="totalDays">0</div>
+            <div class="label">Total Check-in Days</div>
+        </div>
+
+        <div class="card">
+            <div class="number" id="streak">0</div>
+            <div class="label">Current Streak 🔥</div>
+        </div>
+
+        <div class="card">
+            <div class="number" id="longest">0</div>
+            <div class="label">Longest Streak 🏆</div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Today's Learning Activities</h2>
+
+        <label class="task">
+            <input type="checkbox" class="activity" value="Vocabulary">
+            Vocabulary
+        </label>
+
+        <label class="task">
+            <input type="checkbox" class="activity" value="Listening">
+            Listening
+        </label>
+
+        <label class="task">
+            <input type="checkbox" class="activity" value="Reading">
+            Reading
+        </label>
+
+        <label class="task">
+            <input type="checkbox" class="activity" value="Speaking">
+            Speaking
+        </label>
+
+        <label class="task">
+            <input type="checkbox" class="activity" value="Writing">
+            Writing
+        </label>
+
+        <button id="checkInButton" onclick="checkIn()">
+            Check In Today
+        </button>
+
+        <p class="message" id="message"></p>
+    </div>
+
+    <div class="section">
+        <div class="calendar-header">
+            <button onclick="changeMonth(-1)">←</button>
+            <h2 id="monthTitle"></h2>
+            <button onclick="changeMonth(1)">→</button>
+        </div>
+
+        <div class="calendar" id="calendar"></div>
+    </div>
+
+</div>
+
+<script>
+    // Get today's date in local time.
+    function getToday() {
+        const now = new Date();
+        return [
+            now.getFullYear(),
+            String(now.getMonth() + 1).padStart(2, "0"),
+            String(now.getDate()).padStart(2, "0")
+        ].join("-");
+    }
+
+    // Load saved check-ins from browser storage.
+    let records = JSON.parse(
+        localStorage.getItem("englishCheckins") || "{}"
+    );
+
+    let calendarDate = new Date();
+
+    function saveRecords() {
+        localStorage.setItem(
+            "englishCheckins",
+            JSON.stringify(records)
+        );
+    }
+
+    // Calculate consecutive check-in days.
+    function calculateStreak() {
+        const dates = Object.keys(records).sort().reverse();
+
+        if (dates.length === 0) return 0;
+
+        const today = getToday();
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+
+        const yesterdayString = [
+            yesterday.getFullYear(),
+            String(yesterday.getMonth() + 1).padStart(2, "0"),
+            String(yesterday.getDate()).padStart(2, "0")
+        ].join("-");
+
+        let current = dates[0];
+
+        if (current !== today && current !== yesterdayString) {
+            return 0;
+        }
+
+        let streak = 1;
+
+        for (let i = 1; i < dates.length; i++) {
+            const previous = new Date(current + "T12:00:00");
+            previous.setDate(previous.getDate() - 1);
+
+            const expected = [
+                previous.getFullYear(),
+                String(previous.getMonth() + 1).padStart(2, "0"),
+                String(previous.getDate()).padStart(2, "0")
+            ].join("-");
+
+            if (dates[i] === expected) {
+                streak++;
+                current = dates[i];
+            } else {
+                break;
+            }
+        }
+
+        return streak;
+    }
+
+    function calculateLongestStreak() {
+        const dates = Object.keys(records).sort();
+
+        let longest = 0;
+        let current = 0;
+        let previousDate = null;
+
+        for (const date of dates) {
+            if (previousDate === null) {
+                current = 1;
+            } else {
+                const previous = new Date(
+                    previousDate + "T12:00:00"
+                );
+                previous.setDate(previous.getDate() + 1);
+
+                const expected = [
+                    previous.getFullYear(),
+                    String(previous.getMonth() + 1).padStart(2, "0"),
+                    String(previous.getDate()).padStart(2, "0")
+                ].join("-");
+
+                current = date === expected ? current + 1 : 1;
+            }
+
+            longest = Math.max(longest, current);
+            previousDate = date;
+        }
+
+        return longest;
+    }
+
+    // Check in today.
+    function checkIn() {
+        const today = getToday();
+
+        if (records[today]) return;
+
+        const activities = [
+            ...document.querySelectorAll(".activity:checked")
+        ].map(input => input.value);
+
+        if (activities.length === 0) {
+            document.getElementById("message").textContent =
+                "Please select at least one activity first!";
+            return;
+        }
+
+        records[today] = activities;
+        saveRecords();
+        updateApp();
+    }
+
+    // Refresh statistics and calendar.
+    function updateApp() {
+        document.getElementById("totalDays").textContent =
+            Object.keys(records).length;
+
+        document.getElementById("streak").textContent =
+            calculateStreak();
+
+        document.getElementById("longest").textContent =
+            calculateLongestStreak();
+
+        const today = getToday();
+        const completed = records[today];
+
+        document.getElementById("checkInButton").disabled =
+            Boolean(completed);
+
+        document.getElementById("message").textContent =
+            completed
+                ? "✓ You have checked in today. Great work!"
+                : "Choose your activities and check in!";
+
+        document.querySelectorAll(".activity").forEach(input => {
+            input.checked = completed
+                ? completed.includes(input.value)
+                : false;
+            input.disabled = Boolean(completed);
+        });
+
+        renderCalendar();
+    }
+
+    // Display the monthly calendar.
+    function renderCalendar() {
+        const year = calendarDate.getFullYear();
+        const month = calendarDate.getMonth();
+
+        document.getElementById("monthTitle").textContent =
+            calendarDate.toLocaleString("en", {
+                month: "long",
+                year: "numeric"
+            });
+
+        const calendar = document.getElementById("calendar");
+        calendar.innerHTML = "";
+
+        ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+            .forEach(day => {
+                const cell = document.createElement("div");
+                cell.className = "day weekday";
+                cell.textContent = day;
+                calendar.appendChild(cell);
+            });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+        for (let i = 0; i < firstDay; i++) {
+            calendar.appendChild(document.createElement("div"));
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const date = [
+                year,
+                String(month + 1).padStart(2, "0"),
+                String(day).padStart(2, "0")
+            ].join("-");
+
+            const cell = document.createElement("div");
+            cell.className = "day";
+            cell.textContent = day;
+
+            if (records[date]) {
+                cell.classList.add("checked");
+                cell.title = records[date].join(", ");
+            }
+
+            if (date === getToday()) {
+                cell.classList.add("today");
+            }
+
+            calendar.appendChild(cell);
+        }
+    }
+
+    function changeMonth(direction) {
+        calendarDate.setMonth(
+            calendarDate.getMonth() + direction
+        );
+        renderCalendar();
+    }
+
+    updateApp();
+</script>
+
+</body>
+</html>
