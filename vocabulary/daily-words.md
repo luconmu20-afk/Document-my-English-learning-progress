@@ -1,1 +1,10 @@
-
+elaborate a.精心设计的，复杂的；v.详尽阐述
+elastic n.橡皮圈;a.有弹性的
+elbow n.肘
+electron n.电子
+fatigue n.疲劳
+faulty n.有错误的,有缺点的
+favorable adj.有利的.
+gaze v.凝视,注释
+gear n.档，齿轮
+lest conj唯恐，免得
