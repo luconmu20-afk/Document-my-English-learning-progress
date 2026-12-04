@@ -32,10 +32,49 @@ curriculum n.课程
 vigour n.活力
 orientation n.方向,倾向
 span n.跨度,范围；持续时间
-
-
-
-
+//////4/12/2026
+glimpse n.一瞥一看
+glory n.光荣,荣誉
+hostile n.敌对的
+glorious adj.光荣的,极好的
+go on to do 接着做另一件不同的事
+go on doing 接着做同一件事
+indispensable adj.必不可少的
+detrimental 有害的
+facilitate 促进
+attribute 把什么 归因于
+cultivate v.培养
+alleviate v缓解 减轻
+echo n.回音，回声v.发出回声
+earnest adj.认真的
+loosen v.解开.
+loose adj.松的,宽松的
+leisure n.闲暇；悠闲
+duration n.持续时间
+durable adj.耐用的，持久的
+drip v.滴下
+drift vi.漂
+tissuse 组织,薄纱,纸巾
+timer n.木材，原木
+submit vi.屈服,听从 ;vt提交
+submerge vi.潜入水中,淹没
+lunar adj.月的,月球的,
+snap v.扯断 猛咬；
+smash vt.粉碎，打烂
+slipp
+withstand
+rigid adj.严格的，僵硬的
+ridiculous adj.荒谬的
+ridge n.
+primitive adj.原始的，早期的，简单的
+prescribe vt. 开药
+parade n.游行v列队进行
+merchant n.商人
+kneel vi.跪
+tropical adj.热带的
+textile n.纺织品
+slender adj.苗条的，修长的
+sketch n.草图；梗概，v.绘草图
 
 
 
