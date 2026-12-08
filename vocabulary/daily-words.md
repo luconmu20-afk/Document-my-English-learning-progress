@@ -75,6 +75,17 @@ tropical adj.热带的
 textile n.纺织品
 slender adj.苗条的，修长的
 sketch n.草图；梗概，v.绘草图
+skim vt.浏览，撇过，掠过
+rival n 竞争对手，vt 与。。。竞争
+recruit vt. 招募
+recreation n.娱乐活动，消遣
+quotation n.引文
+prevail vi 流行，盛行
+presumably adv.大概，可能
+outset n.开始，开关
+oval n.椭圆形,adj椭圆的
+origin
+neglect vt.忽略，忽视
 
 
 
